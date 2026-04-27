@@ -1,0 +1,95 @@
+﻿using System.Diagnostics;
+using System.Xml.Linq;
+
+namespace Assegmint_2
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            #region Q1:
+            //Q1: What will this print and explain what happens ?
+            double d = 9.99;
+            int x = (int)d;
+            Console.WriteLine(x);
+            // print : 9
+            // why ? => because (int) conversion does not make round to the number 
+            #endregion
+
+            #region Q2:
+            int n = 5;
+            double d2 = (double)n / 2;
+            Console.WriteLine(d2);
+            // convert n to double
+            #endregion
+
+            #region Q3:
+            int age = int.Parse(Console.ReadLine());
+            #endregion
+
+            #region Q4:
+            string s = "12a";
+            int x2 = int.Parse(s);
+            Console.WriteLine(x);
+            // it will make a FormatException
+            #endregion
+
+            #region Q5:
+            if (int.TryParse(s,out int x3))
+            {
+                Console.WriteLine(x3);
+            }
+            else
+            {
+                Console.WriteLine("Invalid");
+            }
+            #endregion
+
+            #region Q6:
+            object o = 10;
+            int a = (int)o;
+            Console.WriteLine(a + 1);
+            // it will make boxing to the '10' to make it reference type
+            // then it make unboxing to the 'o' to make it value type
+            // now 'a' holds '10' and we add 1 to it so the result will be 11;
+            #endregion
+
+            #region Q7:
+            object o2 = 10;
+            long x4 = (long)o;
+            Console.WriteLine(x);
+            // it will make InvalidCastException why? 
+            // because the value o is boxing as an integer value and must to cast it to integer value too not to long
+
+            #endregion
+
+            #region Q8:
+            // first we must make cast to 'o'
+            try
+            {
+                object o5 = 10;
+                long x5 = (long)o;
+                Console.WriteLine(x);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(-1);
+            }
+            #endregion
+
+            #region Q9:
+            string? name = null;
+            Console.WriteLine(name?.Length);
+            // It will print nothing 
+            // why? => as we add null-conditional operator so it make all exepresion to null instead of  make nullExeption  
+            #endregion
+
+            #region Q10:
+            
+            string ? name2 = null;
+            int length = name2?.Length ?? 0;
+            // It print 0 => null-conditional operator check if return 0 ;
+            #endregion
+        }
+    }
+}
