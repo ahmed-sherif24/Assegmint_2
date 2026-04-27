@@ -88,8 +88,51 @@ namespace Assegmint_2
             
             string ? name2 = null;
             int length = name2?.Length ?? 0;
-            // It print 0 => null-conditional operator check if return 0 ;
+            // It print 0 => null-conditional operator check if null return 0 ;
             #endregion
+
+            #region Q11:
+            string? s11 = null;
+            int x11 = int.Parse(s ?? "0");
+            Console.WriteLine(x);
+            // print => 0 , as the null-conditional operator check if null parse 0
+            #endregion
+
+            #region Q12:
+            string? s12 = null; 
+            Console.WriteLine(s!.Length);
+            // It will make nullExeption 
+            // can solve it by reblace '!' by '?'
+            #endregion
+
+            #region Q13:
+            //string? s = null; 
+            //int x = Convert.ToInt32(s); 
+            //Console.WriteLine(x);
+            // it will print '0' => the 'convert.to' handel the null exception
+            #endregion
+
+            #region Q14:
+            //string? s = null; 
+
+            // A 
+            // int a = int.Parse(s); 
+            // => ArgumentNullException
+            // B 
+            //int b = Convert.ToInt32(s); 
+            //Console.WriteLine(b);
+
+            //=> '0'
+            #endregion
+
+            #region Q15:
+            string? user = null;
+            if (string.IsNullOrWhiteSpace(user))
+            {
+                user = "Guest";
+            }
+            #endregion
+
         }
     }
 }
